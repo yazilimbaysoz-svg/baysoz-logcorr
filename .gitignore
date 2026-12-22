@@ -1,0 +1,14 @@
+# baysoz-logcorr ignore rules — Baysöz Labs <baysozlabs@proton.me>
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.DS_Store
+*.sarif

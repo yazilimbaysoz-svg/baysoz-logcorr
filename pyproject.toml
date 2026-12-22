@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-logcorr"
+version = "0.1.0"
+description = "Offline OTLP log-to-trace correlation oracle with deterministic text, JSON, and SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = ["opentelemetry", "otlp", "observability", "logs", "traces", "correlation", "sarif", "ci", "conformance"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0", "ruff>=0.11.0", "semgrep>=1.120.0"]
+
+[project.scripts]
+baysoz-logcorr = "baysoz_logcorr.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-logcorr"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-logcorr"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-logcorr/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_logcorr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
